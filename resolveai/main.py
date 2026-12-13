@@ -15,6 +15,11 @@ store = InMemoryStore()
 INDEX = Path(__file__).with_name("static").joinpath("index.html")
 
 
+@app.get("/health")
+def health():
+    return {"status": "ok", "payment_mode": os.getenv("REFUND_PROVIDER", "mock").lower()}
+
+
 @app.get("/", response_class=HTMLResponse)
 def dashboard():
     return INDEX.read_text(encoding="utf-8")

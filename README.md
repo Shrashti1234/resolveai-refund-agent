@@ -19,6 +19,10 @@ Open http://127.0.0.1:8000 for the approval dashboard. Run `python eval.py` for 
 
 The prototype keeps data in memory for easy demos. Production adapters should persist cases/audit records and require idempotency keys for refunds.
 
+## AWS ECS deployment
+
+The included `Dockerfile` runs the service on port 8000 and `/health` is available for container checks. The app defaults to `REFUND_PROVIDER=mock`, so the AWS demo does not need payment credentials.
+
 ## Intent model
 
 The workflow now extracts an intent and confidence for every message, shows it in the dashboard, escalates ambiguous intents below 65%, suggests similar past cases, and exposes intent breakdowns through `/api/metrics`.
